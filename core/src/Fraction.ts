@@ -41,9 +41,24 @@ export class Fraction
         return Reduce(this.num * rhs.den + rhs.num * this.den, this.den * rhs.den);
     }
 
+    public Equals(other: Fraction)
+    {
+        return (this.num === other.num) && (this.den === other.den);
+    }
+
     public Eval()
     {
         return this.num / this.den;
+    }
+
+    public IsLessThan(other: Fraction)
+    {
+        return this.Eval() < other.Eval();
+    }
+
+    public IsGreaterThan(other: Fraction)
+    {
+        return other.IsLessThan(this);
     }
 
     public Min(other: Fraction)

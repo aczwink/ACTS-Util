@@ -31,24 +31,38 @@ function Reduce(num: number, den: number)
 
 export class Fraction
 {
-    constructor(public readonly num: number, public readonly den: number)
+    constructor(num: number, den: number)
     {
+        const gcd = GreatestCommonDivisor(num, den);
+        this._num = num / gcd;
+        this._den = den / gcd;
+    }
+
+    //Properties
+    public get den()
+    {
+        return this._den;
+    }
+
+    public get num()
+    {
+        return this._num;
     }
 
     //Public methods
     public Add(rhs: Fraction)
     {
-        return Reduce(this.num * rhs.den + rhs.num * this.den, this.den * rhs.den);
+        return Reduce(this._num * rhs._den + rhs._num * this._den, this._den * rhs._den);
     }
 
     public Equals(other: Fraction)
     {
-        return (this.num === other.num) && (this.den === other.den);
+        return (this._num === other._num) && (this._den === other._den);
     }
 
     public Eval()
     {
-        return this.num / this.den;
+        return this._num / this._den;
     }
 
     public IsLessThan(other: Fraction)
@@ -61,6 +75,11 @@ export class Fraction
         return other.IsLessThan(this);
     }
 
+    public IsGreaterThanOrEqual(other: Fraction)
+    {
+        return other.IsLessThan(this) || this.Equals(other);
+    }
+
     public Min(other: Fraction)
     {
         if(this.Eval() < other.Eval())
@@ -68,23 +87,32 @@ export class Fraction
         return other;
     }
 
-    public Negate(): Fraction
+    public Multiply(other: Fraction)
     {
-        return new Fraction(-this.num, this.den);
+        return Reduce(this.num * other.num, this.den * other.den);
+    }
+
+    public Negated(): Fraction
+    {
+        return new Fraction(-this._num, this._den);
     }
 
     public Scale(factor: number): Fraction
     {
-        return Reduce(this.num * factor, this.den);
+        return Reduce(this._num * factor, this._den);
     }
 
     public Subtract(minuend: Fraction)
     {
-        return this.Add(minuend.Negate());
+        return this.Add(minuend.Negated());
     }
 
     public ToString()
     {
-        return this.num + "/" + this.den;
+        return this._num + "/" + this._den;
     }
+
+    //State
+    private _num: number;
+    private _den: number;
 }

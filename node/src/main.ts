@@ -37,6 +37,7 @@ import { CreateDatabaseExpression } from "./db/DBExpression";
 import { DateTime } from "./DateTime";
 import ACTSUtilPackedEncryptionFormat from "./encryption/symmetric";
 import { CalendarDate } from "./CalendarDate";
+import { JSONSchemaValidator } from "./JSONSchemaValidator";
 
 //Exports
 import * as HTTP_APIServiceBase from "./http/APIServiceBase";
@@ -84,6 +85,7 @@ export {
     FileSystemWatcher,
     GlobalInjector,
     Injectable,
+    JSONSchemaValidator,
     Lock,
     LockedProperty,
     ModuleLoader,

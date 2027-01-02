@@ -70,7 +70,7 @@ export class Duration
     //Private methods
     private FormatToString(firstUnit: number)
     {
-        const scales: Scale[] = [{ scale: 1000, unit: "ms" }, { scale: 60, unit: "s" }, { scale: 60, unit: "min" }, { scale: 24, unit: "h" }, { scale: 365.25, unit: "days"}];
+        const scales: Scale[] = [{ scale: 1000, unit: "ms" }, { scale: 60, unit: "s" }, { scale: 60, unit: "min" }, { scale: 24, unit: "h" }];
 
         let current = this.ms;
         const parts: Scale[] = [];
@@ -81,6 +81,7 @@ export class Duration
 
             parts.push({ scale: num, unit: scale.unit });
         }
+        parts.push({ scale: current, unit: "days" });
 
         const final = parts.Values().Skip(firstUnit).Filter(x => x.scale !== 0).Map(x => x.scale + " " + x.unit).Reverse().Join(" ");
         if(final.length === 0)

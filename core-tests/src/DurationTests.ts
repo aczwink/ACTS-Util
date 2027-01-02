@@ -25,3 +25,18 @@ It("Minutes", () => {
 
     Expect(s).ToBe("1 min");
 });
+
+It("Keeps all days in durations longer than a year", () => {
+    const day = Duration.OneDay().milliseconds;
+    const d = new Duration(366 * day + 2 * 60 * 60 * 1000 + 3004);
+
+    Expect(d.toString()).ToBe("366 days 2 h 3 s 4 ms");
+    Expect(d.ToStringWithSecondPrecision()).ToBe("366 days 2 h 3 s");
+});
+
+It("Keeps 1461 days distinct from zero", () => {
+    const d = new Duration(1461 * Duration.OneDay().milliseconds);
+
+    Expect(d.toString()).ToBe("1461 days");
+    Expect(d.ToStringWithSecondPrecision()).ToBe("1461 days");
+});
